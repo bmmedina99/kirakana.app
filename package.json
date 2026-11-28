@@ -25,10 +25,10 @@
     "url": "https://github.com/bmmedina99/kirakana.app/issues"
   },
   "dependencies": {
-    "@astrojs/react": "7.1.8",
-    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/react": "7.1.9",
+    "@astrojs/sitemap": "3.7.6",
     "@tailwindcss/vite": "4.3.5",
-    "astro": "7.4.11",
+    "astro": "7.4.13",
     "astro-robots-txt": "1.0.0",
     "astro-seo-schema": "7.0.2",
     "react": "19.3.1",
