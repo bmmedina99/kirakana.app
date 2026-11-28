@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { configSite } from '@/lib/site.config'
 import {
   baseSchemas,
+  composeSchemas,
   organizationSchema,
   softwareAppSchema,
   websiteSchema,
@@ -92,9 +93,54 @@ describe('baseSchemas', () => {
     expect(baseSchemas[2]?.['@type']).toBe('SoftwareApplication')
   })
 
-  it('defines an @type for every base schema', () => {
-    baseSchemas.forEach((schema) => {
-      expect(schema['@type']).toBeDefined()
+  describe('composeSchemas', () => {
+    it('returns only base schemas when page schemas are omitted on the home URL', () => {
+      expect(
+        composeSchemas({
+          url: configSite.url,
+          title: 'Inicio',
+        }),
+      ).toEqual(baseSchemas)
+    })
+
+    it('appends page schemas and custom breadcrumbs', () => {
+      const pageSchema = { '@type': 'WebPage' as const }
+      const breadcrumbs = [
+        { name: 'Aprender', url: `${configSite.url}/aprender` },
+      ]
+
+      expect(
+        composeSchemas({
+          url: `${configSite.url}/aprender/`,
+          title: 'Aprender',
+          schemas: [pageSchema],
+          breadcrumbs,
+        }),
+      ).toEqual([
+        ...baseSchemas,
+        pageSchema,
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Aprender',
+              item: `${configSite.url}/aprender/`,
+            },
+          ],
+        },
+      ])
+    })
+
+    it('omits breadcrumbs when explicitly disabled', () => {
+      expect(
+        composeSchemas({
+          url: `${configSite.url}/aprender/`,
+          title: 'Aprender',
+          breadcrumbs: false,
+        }),
+      ).toEqual(baseSchemas)
     })
   })
 
