@@ -334,7 +334,7 @@ export default function RecognitionGame({
 
   return (
     <section className='container mx-auto'>
-      <header className='mb-8 grid gap-5 border-b border-linen-150 pb-8'>
+      <header className='grid gap-5 pb-8 mb-8 border-b border-linen-150'>
         <div>
           <p
             className={`mb-2 text-sm font-semibold font-japanese uppercase tracking-widest ${syllabary.theme.text}`}
@@ -548,7 +548,7 @@ export default function RecognitionGame({
               >
                 {selectedAnswer && (
                   <p
-                    className={`rounded-xl px-4 py-3 text-center text-sm font-semibold ${selectedAnswer === currentKana.romaji ? 'bg-sun-50 text-copper-200' : 'bg-lavender-100 text-copper-200'}`}
+                    className={`rounded-xl px-4 py-3 text-pretty text-center text-sm font-semibold ${selectedAnswer === currentKana.romaji ? 'bg-sun-50 text-copper-200' : 'bg-lavender-100 text-copper-200'}`}
                   >
                     {selectedAnswer === currentKana.romaji
                       ? '¡Correcto! Sigue así.'
