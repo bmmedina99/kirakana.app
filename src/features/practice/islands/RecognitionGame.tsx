@@ -425,7 +425,7 @@ export default function RecognitionGame({
                       <span
                         key={item.kana}
                         lang='ja'
-                        className={`select-none grid size-20 place-items-center rounded-2xl border bg-linen-100 font-japanese text-4xl shadow-sm hover:animate-wiggle ${syllabary.theme.border} ${syllabary.theme.text} ${index % 2 === 0 ? '-rotate-6' : 'rotate-6'}`}
+                        className={`select-none grid size-20 place-items-center rounded-2xl border bg-linen-100 font-japanese text-4xl shadow-sm motion-safe:hover:animate-wiggle ${syllabary.theme.border} ${syllabary.theme.text} ${index % 2 === 0 ? '-rotate-6' : 'rotate-6'}`}
                       >
                         {item.kana}
                       </span>
