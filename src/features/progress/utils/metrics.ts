@@ -180,12 +180,7 @@ export type ProgressMetrics = ReturnType<typeof progressMetrics>
 export type KanaProgress =
   ProgressMetrics['summaries'][number]['characters'][number]
 export type KanaFilter =
-  | 'all'
-  | 'consulted'
-  | 'unpracticed'
-  | 'practicing'
-  | 'mastered'
-  | 'errors'
+  'all' | 'consulted' | 'unpracticed' | 'practicing' | 'mastered' | 'errors'
 
 export function matchesKanaFilter(
   item: KanaProgress,

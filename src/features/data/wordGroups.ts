@@ -8,9 +8,7 @@ export type Word = {
 }
 
 export type AvailableWords =
-  | readonly [Word]
-  | readonly [Word, Word]
-  | readonly [Word, Word, Word]
+  readonly [Word] | readonly [Word, Word] | readonly [Word, Word, Word]
 
 export type KanaWordEntry =
   | {
