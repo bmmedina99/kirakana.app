@@ -100,8 +100,8 @@ export const katakanaGroups: KanaGroup[] = sortKanaGroups([
 
   createKanaGroup('d', [
     { kana: 'ダ', romaji: 'da', type: 'dakuten', baseKana: 'タ' },
-    { kana: 'ヂ', romaji: 'ji', type: 'dakuten', baseKana: 'チ' },
-    { kana: 'ヅ', romaji: 'zu', type: 'dakuten', baseKana: 'ツ' },
+    { kana: 'ヂ', romaji: 'di', type: 'dakuten', baseKana: 'チ' },
+    { kana: 'ヅ', romaji: 'du', type: 'dakuten', baseKana: 'ツ' },
     { kana: 'デ', romaji: 'de', type: 'dakuten', baseKana: 'テ' },
     { kana: 'ド', romaji: 'do', type: 'dakuten', baseKana: 'ト' },
   ]),
