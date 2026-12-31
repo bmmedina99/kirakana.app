@@ -4,4 +4,4 @@ minimumReleaseAgeExclude:
   - '@astrojs/react@7.1.12'
   - '@astrojs/runtime@0.1.8'
   - '@astrojs/vite-plugin-astro@0.1.10'
-  - astro@7.5.6
+  - astro@7.5.7
