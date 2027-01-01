@@ -14,6 +14,7 @@
 - [Tecnologías](#tecnologías)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Colaboración](/CONTRIBUTING.md)
+- [Política de seguridad](./SECURITY.md)
 - [Licencia](#licencia)
 - [Autor](#autor)
 

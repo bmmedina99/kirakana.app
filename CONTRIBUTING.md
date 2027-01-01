@@ -4,6 +4,8 @@
 
 ## Antes de empezar
 
+Si sospechas que has encontrado una vulnerabilidad, sigue la [política de seguridad](./SECURITY.md) para comunicarla en privado. No publiques los detalles en una issue ni en un PR.
+
 Busca primero si ya existe una issue o un pull request (PR) sobre el cambio.
 Para funcionalidades nuevas o cambios de alcance considerable, abre una issue para acordar el comportamiento antes de implementarlo.
 
