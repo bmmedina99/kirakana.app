@@ -131,6 +131,20 @@ Antes de marcarlo como listo para revisión:
 
 Puedes abrir un PR en borrador mientras trabajas. Cuando esté listo, solicita revisión a `@bmmedina99` para las contribuciones. Resuelve los comentarios y espera a que los checks requeridos pasen antes de integrar. El PR será revisado en un plazo de pocos días. Si necesitas hacer ajustes, puedes seguir haciendo commits en la misma rama y el PR se actualizará automáticamente.
 
+## Fuente japonesa
+
+El repositorio incluye una versión reducida de Noto Serif JP 400 en
+`src/assets/fonts/noto-serif-jp-kana.woff2`. Conserva los dos silabarios,
+signos de puntuación y los kanji que aparecen en el código de `src/`.
+
+Si añades texto japonés, ejecuta `pnpm run test --run japaneseFont`.
+Si faltan caracteres, ejecuta `pnpm run font:generate` y repite la prueba.
+El generador descarga la fuente original de Fontsource 6.0.2, verifica su
+integridad y comprueba la cobertura antes de sustituir el archivo local.
+Incluye el WOFF2 actualizado en el mismo PR que el texto.
+
+La fuente se distribuye bajo la [SIL Open Font License 1.1](./public/licenses/noto-serif-jp.txt).
+
 ## Licencia de las contribuciones
 
 El código se distribuye bajo [AGPL-3.0-only](./LICENSE), que permite también el uso comercial. Al enviar una contribución para incorporarla al proyecto, aceptas que se distribuya bajo esa licencia y confirmas que tienes derecho a aportarla. Conserva los avisos de autoría y licencia que correspondan al código de terceros.

@@ -21,11 +21,19 @@ export default defineConfig({
     {
       name: 'Noto Serif JP',
       cssVariable: '--font-noto-serif-jp',
-      provider: fontProviders.fontsource(),
-      weights: [400],
-      subsets: ['japanese'],
-      styles: ['normal'],
-      fallbacks: [],
+      provider: fontProviders.local(),
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/noto-serif-jp-kana.woff2'],
+            weight: 400,
+            style: 'normal',
+          },
+        ],
+      },
+      display: 'swap',
+      fallbacks: ['serif'],
+      optimizedFallbacks: false,
     },
   ],
   vite: {
