@@ -131,6 +131,23 @@ Antes de marcarlo como listo para revisión:
 
 Puedes abrir un PR en borrador mientras trabajas. Cuando esté listo, solicita revisión a `@bmmedina99` para las contribuciones. Resuelve los comentarios y espera a que los checks requeridos pasen antes de integrar. El PR será revisado en un plazo de pocos días. Si necesitas hacer ajustes, puedes seguir haciendo commits en la misma rama y el PR se actualizará automáticamente.
 
+## CSS crítico de la portada
+
+`Layout.astro` carga `global.css` en la cabecera de las páginas interiores.
+La portada usa el slot `styles` para precargar esa misma hoja e insertar
+`critical.css`. El enlace que aplica los estilos globales va justo después
+de `<Hero />` para que la primera sección pueda mostrarse durante la descarga,
+incluso sin JavaScript.
+
+Si añades un componente antes del enlace, incluye su ruta en las directivas
+`@source` de `src/assets/styles/critical.css`. Comparte las reglas comunes
+en `theme.css`, `base.css` o `components.css`.
+
+Para comprobar el resultado, ejecuta `pnpm run build` y `pnpm run preview`.
+Simula una red lenta con la caché desactivada y revisa `/` y `/#como-funciona`
+en móvil y escritorio. La cabecera y la primera sección deben conservar su
+diseño cuando termine de cargar la hoja global.
+
 ## Fuente japonesa
 
 El repositorio incluye una versión reducida de Noto Serif JP 400 en
