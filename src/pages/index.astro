@@ -1,4 +1,6 @@
 ---
+import criticalStyles from '@/assets/styles/critical.css?inline'
+import globalStyles from '@/assets/styles/global.css?url'
 import Cta from '@/components/landing/Cta.astro'
 import Faq from '@/components/landing/Faq.astro'
 import Hero from '@/components/landing/Hero.astro'
@@ -17,8 +19,13 @@ const schemas = homepageSchema({ url: canonical, title, description })
 ---
 
 <Layout {title} {description} {canonical} {schemas} breadcrumbs={false}>
+  <Fragment slot="styles">
+    <link rel="preload" href={globalStyles} as="style" />
+    <style set:html={criticalStyles}></style>
+  </Fragment>
   <Main>
     <Hero />
+    <link rel="stylesheet" href={globalStyles} />
     <HowItWorks />
     <TargetAudience />
     <WhyKirakana />

@@ -1,7 +1,6 @@
 ---
 import { Font } from 'astro:assets'
 import { Schema } from 'astro-seo-schema'
-import globalCSS from '@/assets/styles/global.css?inline'
 import { buildJsonLd } from '@/lib/schema'
 import { configSite } from '@/lib/site.config'
 
@@ -41,7 +40,6 @@ const ogImageAlt = 'Kirakana y los kanas japoneses Hiragana y Katakana.'
 
 <Font cssVariable="--font-outfit" />
 <Font cssVariable="--font-noto-serif-jp" />
-<style set:html={globalCSS}></style>
 
 <meta property="og:url" content={canonical} />
 <meta property="og:title" content={siteTitle} />
