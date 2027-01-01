@@ -1,0 +1,12 @@
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@import "./base.css";
+@import "./components.css";
+
+@source "../../layouts/Layout.astro";
+@source "../../components/layout/Header.astro";
+@source "../../components/ui/Navigation.astro";
+@source "../../components/ui/Icon.tsx";
+@source "../../components/landing/Hero.astro";
+@source "../../components/ui/KanaPreview.astro";
+@source "../../components/landing/Features.astro";
