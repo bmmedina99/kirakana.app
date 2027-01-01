@@ -5,6 +5,7 @@ import Cta from '@/components/landing/Cta.astro'
 import Faq from '@/components/landing/Faq.astro'
 import Hero from '@/components/landing/Hero.astro'
 import HowItWorks from '@/components/landing/HowItWorks.astro'
+import MobileFonts from '@/components/landing/MobileFonts.astro'
 import TargetAudience from '@/components/landing/TargetAudience.astro'
 import WhyKirakana from '@/components/landing/WhyKiraKana.astro'
 import Main from '@/components/layout/Main.astro'
@@ -20,6 +21,7 @@ const schemas = homepageSchema({ url: canonical, title, description })
 
 <Layout {title} {description} {canonical} {schemas} breadcrumbs={false}>
   <Fragment slot="styles">
+    <MobileFonts />
     <link rel="preload" href={globalStyles} as="style" />
     <style set:html={criticalStyles}></style>
   </Fragment>

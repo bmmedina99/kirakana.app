@@ -32,18 +32,18 @@ import Features from './Features.astro'
           Descubre el fascinante mundo de los silabarios japoneses:
           <strong class="text-ochre-200"> Hiragana </strong>
           <span
-            class="text-sm font-japanese text-ochre-200"
+            class="text-sm font-japanese text-ochre-200 max-lg:whitespace-nowrap"
             aria-label="hiragana en japonés"
           >
-            (ひらがな){" "}
+            (<span class="max-lg:inline-block max-lg:min-w-[4em]">ひらがな</span>){" "}
           </span>
           y
           <strong class="text-cyan-900"> Katakana </strong>
           <span
-            class="text-sm font-japanese text-cyan-900"
+            class="text-sm font-japanese text-cyan-900 max-lg:whitespace-nowrap"
             aria-label="katakana en japonés"
           >
-            (カタカナ).
+            (<span class="max-lg:inline-block max-lg:min-w-[4em]">カタカナ</span>).
           </span>
         </p>
         <p>
@@ -51,7 +51,7 @@ import Features from './Features.astro'
           entrena tu mente para leer japonés con fluidez.
         </p>
       </div>
-      <nav class="flex flex-wrap gap-4 font">
+      <nav class="flex flex-wrap gap-4">
         <a
           href="/aprender"
           title="Aprende Hiragana y Katakana"
