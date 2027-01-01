@@ -42,7 +42,7 @@ export function missingCharacters(buffer: Buffer, text: string) {
   })
 }
 
-if (import.meta.main) {
+export async function generateJapaneseFont(outputPath: string) {
   const { default: subsetFont } = await import('subset-font')
   const response = await fetch(
     'https://cdn.jsdelivr.net/fontsource/fonts/noto-serif-jp@6.0.2/japanese-400-normal.woff2',
@@ -63,8 +63,10 @@ if (import.meta.main) {
     )
   }
 
-  writeFileSync(fontPath, subset)
+  writeFileSync(outputPath, subset)
   console.log(
-    `${fontPath} · ${[...characters].length} caracteres · ${subset.length} bytes`,
+    `${outputPath} · ${[...characters].length} caracteres · ${subset.length} bytes`,
   )
 }
+
+if (import.meta.main) await generateJapaneseFont(fontPath)
