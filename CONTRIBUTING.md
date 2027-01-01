@@ -131,6 +131,37 @@ Antes de marcarlo como listo para revisión:
 
 Puedes abrir un PR en borrador mientras trabajas. Cuando esté listo, solicita revisión a `@bmmedina99` para las contribuciones. Resuelve los comentarios y espera a que los checks requeridos pasen antes de integrar. El PR será revisado en un plazo de pocos días. Si necesitas hacer ajustes, puedes seguir haciendo commits en la misma rama y el PR se actualizará automáticamente.
 
+## CSS crítico de la portada
+
+`Layout.astro` carga `global.css` en la cabecera de las páginas interiores.
+La portada usa el slot `styles` para precargar esa misma hoja e insertar
+`critical.css`. El enlace que aplica los estilos globales va justo después
+de `<Hero />` para que la primera sección pueda mostrarse durante la descarga,
+incluso sin JavaScript.
+
+Si añades un componente antes del enlace, incluye su ruta en las directivas
+`@source` de `src/assets/styles/critical.css`. Comparte las reglas comunes
+en `theme.css`, `base.css` o `components.css`.
+
+Para comprobar el resultado, ejecuta `pnpm run build` y `pnpm run preview`.
+Simula una red lenta con la caché desactivada y revisa `/` y `/#como-funciona`
+en móvil y escritorio. La cabecera y la primera sección deben conservar su
+diseño cuando termine de cargar la hoja global.
+
+## Fuente japonesa
+
+El repositorio incluye una versión reducida de Noto Serif JP 400 en
+`src/assets/fonts/noto-serif-jp-kana.woff2`. Conserva los dos silabarios,
+signos de puntuación y los kanji que aparecen en el código de `src/`.
+
+Si añades texto japonés, ejecuta `pnpm run test --run japaneseFont`.
+Si faltan caracteres, ejecuta `pnpm run font:generate` y repite la prueba.
+El generador descarga la fuente original de Fontsource 6.0.2, verifica su
+integridad y comprueba la cobertura antes de sustituir el archivo local.
+Incluye el WOFF2 actualizado en el mismo PR que el texto.
+
+La fuente se distribuye bajo la [SIL Open Font License 1.1](./public/licenses/noto-serif-jp.txt).
+
 ## Licencia de las contribuciones
 
 El código se distribuye bajo [AGPL-3.0-only](./LICENSE), que permite también el uso comercial. Al enviar una contribución para incorporarla al proyecto, aceptas que se distribuya bajo esa licencia y confirmas que tienes derecho a aportarla. Conserva los avisos de autoría y licencia que correspondan al código de terceros.

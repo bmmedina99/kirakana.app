@@ -1,4 +1,5 @@
 ---
+import globalStyles from '@/assets/styles/global.css?url'
 import Footer from '@/components/layout/Footer.astro'
 import Header from '@/components/layout/Header.astro'
 import type { BreadcrumbItem, SchemaBase } from '@/lib/schema'
@@ -22,6 +23,9 @@ const { ...meta } = Astro.props
 <html lang={configSite.lang}>
   <head>
     <Meta {...meta} />
+    <slot name="styles">
+      <link rel="stylesheet" href={globalStyles} />
+    </slot>
   </head>
   <body>
     <a href="#main-content" class="sr-only focus:not-sr-only">

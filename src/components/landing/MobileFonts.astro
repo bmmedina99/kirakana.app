@@ -1,0 +1,39 @@
+---
+import { fontData } from 'astro:assets'
+
+const mobile = '(width < 64rem)'
+const outfit = fontData['--font-outfit'].flatMap(({ src, weight }) => {
+  const file = src.find(({ format }) => format === 'woff2')
+  return file ? [{ url: file.url, weight }] : []
+})
+
+const faces = outfit
+  .map(
+    ({ url, weight }) => `
+  @font-face {
+    font-family: OutfitMobile;
+    src: url("${url}") format("woff2");
+    font-weight: ${weight};
+    font-display: optional;
+  }
+`,
+  )
+  .join('')
+---
+
+{
+  outfit.map(({ url }) => (
+    <link
+      rel="preload"
+      href={url}
+      as="font"
+      type="font/woff2"
+      crossorigin
+      media={mobile}
+    />
+  ))
+}
+<style
+  media={mobile}
+  set:html={`${faces}:root { --font-outfit: OutfitMobile, system-ui, sans-serif; }`}
+></style>
